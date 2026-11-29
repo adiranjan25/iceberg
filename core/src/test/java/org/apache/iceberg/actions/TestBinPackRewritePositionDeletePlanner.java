@@ -272,6 +272,77 @@ class TestBinPackRewritePositionDeletePlanner {
         .hasMessage("Invalid rewrite job order name: foo");
   }
 
+  @Test
+  void testPositionDeletesWithNoExpectedFileCountReduction() {
+    table
+        .newRowDelta()
+        .addRows(FILE_1)
+        .addDeletes(newDeleteFile(FILE_1.partition(), 60))
+        .addDeletes(newDeleteFile(FILE_1.partition(), 60))
+        .commit();
+
+    BinPackRewritePositionDeletePlanner planner = new BinPackRewritePositionDeletePlanner(table);
+
+    planner.init(
+        ImmutableMap.of(
+            BinPackRewritePositionDeletePlanner.TARGET_FILE_SIZE_BYTES, "100",
+            BinPackRewritePositionDeletePlanner.MIN_FILE_SIZE_BYTES, "75",
+            BinPackRewritePositionDeletePlanner.MAX_FILE_SIZE_BYTES, "180"));
+
+    assertThat(planner.expectedOutputFiles(120L)).isEqualTo(2);
+
+    assertThat(planner.plan().totalGroupCount())
+        .as("Position-delete groups without expected file-count reduction")
+        .isZero();
+  }
+
+  @Test
+  void testPositionDeletesWithExpectedFileCountReduction() {
+    table
+        .newRowDelta()
+        .addRows(FILE_1)
+        .addDeletes(newDeleteFile(FILE_1.partition(), 52))
+        .addDeletes(newDeleteFile(FILE_1.partition(), 52))
+        .commit();
+
+    BinPackRewritePositionDeletePlanner planner = new BinPackRewritePositionDeletePlanner(table);
+
+    planner.init(
+        ImmutableMap.of(
+            BinPackRewritePositionDeletePlanner.TARGET_FILE_SIZE_BYTES, "100",
+            BinPackRewritePositionDeletePlanner.MIN_FILE_SIZE_BYTES, "75",
+            BinPackRewritePositionDeletePlanner.MAX_FILE_SIZE_BYTES, "180"));
+
+    assertThat(planner.expectedOutputFiles(104L)).isEqualTo(1);
+    assertThat(planner.plan().totalGroupCount()).isEqualTo(1);
+  }
+
+  @Test
+  void testPositionDeletesWithExplicitMinInputFiles() {
+    table
+        .newRowDelta()
+        .addRows(FILE_1)
+        .addDeletes(newDeleteFile(FILE_1.partition(), 60))
+        .addDeletes(newDeleteFile(FILE_1.partition(), 60))
+        .commit();
+
+    BinPackRewritePositionDeletePlanner planner = new BinPackRewritePositionDeletePlanner(table);
+
+    planner.init(
+        ImmutableMap.of(
+            BinPackRewritePositionDeletePlanner.TARGET_FILE_SIZE_BYTES,
+            "100",
+            BinPackRewritePositionDeletePlanner.MIN_FILE_SIZE_BYTES,
+            "75",
+            BinPackRewritePositionDeletePlanner.MAX_FILE_SIZE_BYTES,
+            "180",
+            "min-input-files",
+            "2"));
+
+    assertThat(planner.expectedOutputFiles(120L)).isEqualTo(2);
+    assertThat(planner.plan().totalGroupCount()).isEqualTo(1);
+  }
+
   private void addFiles() {
     table
         .newRowDelta()
