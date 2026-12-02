@@ -1009,6 +1009,44 @@ public class TestRewriteDataFilesAction extends TestBase {
   }
 
   @TestTemplate
+  public void testBinPackRepeatedRewriteConvergence() {
+    Table table = createTable(3, 10000);
+    shouldHaveFiles(table, 3);
+
+    List<Object[]> expectedRecords = currentData();
+
+    long targetSize = Math.round(testDataSize(table) / 1.65);
+
+    table
+        .updateProperties()
+        .set(TableProperties.PARQUET_ROW_GROUP_SIZE_BYTES, "134217728")
+        .commit();
+
+    for (int run = 1; run <= 3; run++) {
+      table.refresh();
+
+      Result result =
+          actions()
+              .rewriteDataFiles(table)
+              .option(RewriteDataFiles.TARGET_FILE_SIZE_BYTES, Long.toString(targetSize))
+              .option(SizeBasedFileRewritePlanner.MIN_INPUT_FILES, "5")
+              .execute();
+
+      System.out.printf(
+          "BINPACK_CONVERGENCE format=%d run=%d target=%d rewritten=%d added=%d bytes=%d%n",
+          formatVersion,
+          run,
+          targetSize,
+          result.rewrittenDataFilesCount(),
+          result.addedDataFilesCount(),
+          result.rewrittenBytesCount());
+
+      table.refresh();
+      assertEquals("Rows must match", expectedRecords, currentData());
+    }
+  }
+
+  @TestTemplate
   public void testBinPackCombineMediumFiles() {
     Table table = createTable(4, LARGE_SCALE);
     shouldHaveFiles(table, 4);
