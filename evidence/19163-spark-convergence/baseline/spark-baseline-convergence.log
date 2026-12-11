@@ -1,0 +1,671 @@
+Configuration on demand is an incubating feature.
+> Task :generateGitProperties
+> Task :buildInfo
+> Task :iceberg-bundled-guava:compileJava FROM-CACHE
+> Task :iceberg-bundled-guava:processResources NO-SOURCE
+> Task :iceberg-bundled-guava:classes UP-TO-DATE
+> Task :iceberg-bundled-guava:compileTestJava NO-SOURCE
+> Task :iceberg-bundled-guava:shadowJar FROM-CACHE
+> Task :iceberg-api:compileJava FROM-CACHE
+> Task :iceberg-api:processResources NO-SOURCE
+> Task :iceberg-api:classes UP-TO-DATE
+> Task :iceberg-api:jar
+> Task :iceberg-api:compileTestJava FROM-CACHE
+> Task :iceberg-api:processTestResources
+> Task :iceberg-api:testClasses
+
+> Task :iceberg-api:testJar
+file '[HOME]/iceberg-19163-spark/build/iceberg-build.properties' will be copied to 'iceberg-build.properties', overwriting file '[HOME]/iceberg-19163-spark/api/build/resources/test/iceberg-build.properties', which has already been copied there.
+
+> Task :iceberg-common:compileJava FROM-CACHE
+> Task :iceberg-core:compileJava FROM-CACHE
+> Task :iceberg-parquet:compileJava FROM-CACHE
+
+> Task :iceberg-arrow:compileJava
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/ArrowSchemaUtil.java:132: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+      switch (primitive.typeId()) {
+      ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (primitive.typeId()) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/VectorizedVariantVisitor.java:83: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    if (metadataResult instanceof VectorizedArrowReader
+                       ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (metadataResult instanceof VectorizedArrowReader vectorizedArrowReader'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/VectorizedVariantVisitor.java:84: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+        && valueResult instanceof VectorizedArrowReader) {
+                       ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '&& valueResult instanceof VectorizedArrowReader vectorizedArrowReader) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/VectorizedArrowReader.java:166: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+        switch (readType) {
+        ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (readType) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/VectorizedArrowReader.java:301: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (primitive.getPrimitiveTypeName()) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (primitive.getPrimitiveTypeName()) {' or 'switch (primitive.getPrimitiveTypeName()) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/VectorizedArrowReader.java:512: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+      switch (primitive.getPrimitiveTypeName()) {
+      ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'return switch (primitive.getPrimitiveTypeName()) {' or 'switch (primitive.getPrimitiveTypeName()) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/VectorizedArrowReader.java:556: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+      switch (timestampLogicalType.getUnit()) {
+      ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (timestampLogicalType.getUnit()) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/VectorizedArrowReader.java:1066: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+      if (reuse instanceof VectorHolder.VariantVectorHolder) {
+                ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (reuse instanceof VectorHolder.VariantVectorHolder variantReuse) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/parquet/VectorizedPageIterator.java:97: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+      switch (dataEncoding) {
+      ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'valuesReader = switch (dataEncoding) {' or 'switch (dataEncoding) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/parquet/VectorizedPageIterator.java:387: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (type.getPrimitiveTypeName()) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'return switch (type.getPrimitiveTypeName()) {' or 'switch (type.getPrimitiveTypeName()) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/parquet/BaseVectorizedParquetValuesReader.java:153: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (bytesWidth) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (bytesWidth) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/parquet/BaseVectorizedParquetValuesReader.java:184: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+      switch (mode) {
+      ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (mode) {' or 'switch (mode) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/parquet/BaseVectorizedParquetValuesReader.java:235: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (mode) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'return switch (mode) {' or 'switch (mode) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/parquet/VectorizedParquetDefinitionLevelReader.java:93: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+            switch (mode) {
+            ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (mode) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/parquet/VectorizedParquetDefinitionLevelReader.java:119: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+            switch (mode) {
+            ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (mode) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/parquet/VectorizedParquetDefinitionLevelReader.java:530: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+      switch (mode) {
+      ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (mode) {' or 'switch (mode) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:128: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+      switch (desc.getPrimitiveType().getOriginalType()) {
+      ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (desc.getPrimitiveType().getOriginalType()) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:162: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+      switch (primitive.getPrimitiveTypeName()) {
+      ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'return switch (primitive.getPrimitiveTypeName()) {' or 'switch (primitive.getPrimitiveTypeName()) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:187: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    if (vector instanceof BitVector) {
+               ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (vector instanceof BitVector bitVector) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:189: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (vector instanceof IntVector) {
+                      ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (vector instanceof IntVector intVector) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:194: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (vector instanceof BigIntVector) {
+                      ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (vector instanceof BigIntVector bigIntVector) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:199: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (vector instanceof Float4Vector) {
+                      ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (vector instanceof Float4Vector float4Vector) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:201: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (vector instanceof Float8Vector) {
+                      ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (vector instanceof Float8Vector float8Vector) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:203: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (vector instanceof DecimalVector) {
+                      ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (vector instanceof DecimalVector decimalVector) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:205: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (vector instanceof VarCharVector) {
+                      ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (vector instanceof VarCharVector varCharVector) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:207: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (vector instanceof VarBinaryVector) {
+                      ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (vector instanceof VarBinaryVector varBinaryVector) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:209: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (vector instanceof DateDayVector) {
+                      ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (vector instanceof DateDayVector dateDayVector) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:211: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (vector instanceof TimeStampMicroTZVector) {
+                      ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (vector instanceof TimeStampMicroTZVector timeStampMicroTZVector) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:213: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (vector instanceof TimeStampMicroVector) {
+                      ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (vector instanceof TimeStampMicroVector timeStampMicroVector) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:215: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (vector instanceof TimeStampNanoVector) {
+                      ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (vector instanceof TimeStampNanoVector timeStampNanoVector) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:217: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (vector instanceof TimeStampNanoTZVector) {
+                      ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (vector instanceof TimeStampNanoTZVector timeStampNanoTZVector) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:219: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (vector instanceof ListVector) {
+                      ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (vector instanceof ListVector listVector) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:222: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (vector instanceof StructVector) {
+                      ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (vector instanceof StructVector structVector) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:225: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (vector instanceof TimeMicroVector) {
+                      ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (vector instanceof TimeMicroVector timeMicroVector) {'?
+[HOME]/iceberg-19163-spark/arrow/src/main/java/org/apache/iceberg/arrow/vectorized/GenericArrowVectorAccessorFactory.java:227: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (vector instanceof FixedSizeBinaryVector) {
+                      ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (vector instanceof FixedSizeBinaryVector fixedSizeBinaryVector) {'?
+35 warnings
+
+> Task :iceberg-arrow:processResources NO-SOURCE
+> Task :iceberg-arrow:classes
+> Task :iceberg-arrow:jar
+
+> Task :iceberg-aws:compileJava
+[HOME]/iceberg-19163-spark/aws/src/main/java/org/apache/iceberg/aws/HttpClientProperties.java:243: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (httpClientType) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (httpClientType) {'?
+[HOME]/iceberg-19163-spark/aws/src/main/java/org/apache/iceberg/aws/s3/S3FileIOProperties.java:1126: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+                                  if (e instanceof SdkServiceException) {
+                                        ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (e instanceof SdkServiceException sdkServiceException) {'?
+[HOME]/iceberg-19163-spark/aws/src/main/java/org/apache/iceberg/aws/glue/IcebergToGlueConverter.java:302: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (type.typeId()) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (type.typeId()) {'?
+[HOME]/iceberg-19163-spark/aws/src/main/java/org/apache/iceberg/aws/glue/GlueTableOperations.java:183: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+      switch (commitStatus) {
+      ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (commitStatus) {'?
+[HOME]/iceberg-19163-spark/aws/src/main/java/org/apache/iceberg/aws/s3/PrefixedS3Client.java:54: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+      if (clientFactory instanceof S3FileIOAwsClientFactory) {
+                        ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (clientFactory instanceof S3FileIOAwsClientFactory s3FileIOAwsClientFactory) {'?
+[HOME]/iceberg-19163-spark/aws/src/main/java/org/apache/iceberg/aws/s3/PrefixedS3Client.java:57: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+      if (clientFactory instanceof AwsClientFactory) {
+                        ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (clientFactory instanceof AwsClientFactory awsClientFactory) {'?
+[HOME]/iceberg-19163-spark/aws/src/main/java/org/apache/iceberg/aws/s3/PrefixedS3Client.java:68: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+      if (clientFactory instanceof S3FileIOAwsClientFactory) {
+                        ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (clientFactory instanceof S3FileIOAwsClientFactory s3FileIOAwsClientFactory) {'?
+[HOME]/iceberg-19163-spark/aws/src/main/java/org/apache/iceberg/aws/s3/PrefixedS3Client.java:71: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+      if (clientFactory instanceof AwsClientFactory) {
+                        ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (clientFactory instanceof AwsClientFactory awsClientFactory) {'?
+[HOME]/iceberg-19163-spark/aws/src/main/java/org/apache/iceberg/aws/s3/S3FileIO.java:518: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+      if (clientFactory instanceof CredentialSupplier) {
+                        ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (clientFactory instanceof CredentialSupplier credentialSupplier) {'?
+[HOME]/iceberg-19163-spark/aws/src/main/java/org/apache/iceberg/aws/s3/S3RequestUtil.java:105: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (s3FileIOProperties.sseType().toLowerCase(Locale.ROOT)) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (s3FileIOProperties.sseType().toLowerCase(Locale.ROOT)) {'?
+[HOME]/iceberg-19163-spark/aws/src/main/java/org/apache/iceberg/aws/AwsClientFactories.java:199: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (clientType) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'return switch (clientType) {' or 'switch (clientType) {'?
+[HOME]/iceberg-19163-spark/aws/src/main/java/org/apache/iceberg/aws/dynamodb/DynamoDbTableOperations.java:144: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+      switch (commitStatus) {
+      ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (commitStatus) {'?
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+12 warnings
+
+> Task :iceberg-aws:processResources
+> Task :iceberg-aws:classes
+> Task :iceberg-aws:jar
+> Task :iceberg-aws-bundle:compileJava NO-SOURCE
+> Task :iceberg-aws-bundle:processResources NO-SOURCE
+> Task :iceberg-aws-bundle:classes UP-TO-DATE
+> Task :iceberg-aws-bundle:shadowJar FROM-CACHE
+> Task :iceberg-aws-bundle:jar SKIPPED
+> Task :iceberg-azure:compileJava
+> Task :iceberg-azure:processResources NO-SOURCE
+> Task :iceberg-azure:classes
+> Task :iceberg-azure:jar
+> Task :iceberg-azure-bundle:compileJava NO-SOURCE
+> Task :iceberg-azure-bundle:processResources NO-SOURCE
+> Task :iceberg-azure-bundle:classes UP-TO-DATE
+> Task :iceberg-azure-bundle:shadowJar FROM-CACHE
+> Task :iceberg-azure-bundle:jar SKIPPED
+> Task :iceberg-common:processResources NO-SOURCE
+> Task :iceberg-common:classes UP-TO-DATE
+> Task :iceberg-common:jar
+> Task :iceberg-core:processResources NO-SOURCE
+> Task :iceberg-core:classes UP-TO-DATE
+> Task :iceberg-core:jar
+
+> Task :iceberg-core:compileTestJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :iceberg-core:processTestResources
+> Task :iceberg-core:testClasses
+> Task :iceberg-core:testJar
+
+> Task :iceberg-orc:compileJava
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcSchemaWithTypeVisitor.java:38: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (schema.getCategory()) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (schema.getCategory()) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcToIcebergVisitor.java:43: warning: [StreamFlatMapOptional] `Stream.mapMulti(Optional::ifPresent)` is more efficient than `Stream.flatMap(Optional::stream)` and similar patterns.
+                .map(Optional::get)
+                    ^
+    (see https://github.com/palantir/gradle-baseline#baseline-error-prone-checks)
+  Did you mean 'fields.stream().<Types.NestedField>mapMulti(Optional::ifPresent)'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcToIcebergVisitor.java:139: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (primitive.getCategory()) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (primitive.getCategory()) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcToIcebergVisitor.java:207: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (longType) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (longType) {' or 'switch (longType) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcToIcebergVisitor.java:226: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (binaryType) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (binaryType) {' or 'switch (binaryType) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcSchemaVisitor.java:42: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (schema.getCategory()) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (schema.getCategory()) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/ORCFormatModel.java:170: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+      switch (content) {
+      ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (content) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/ORC.java:133: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+      if (file instanceof HadoopOutputFile) {
+               ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (file instanceof HadoopOutputFile hadoopOutputFile) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/ORC.java:694: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+      if (file instanceof HadoopInputFile) {
+               ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (file instanceof HadoopInputFile hadoopInputFile) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/ORC.java:797: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    if (file instanceof HadoopInputFile) {
+             ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (file instanceof HadoopInputFile hadoopInputFile) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/ORC.java:814: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    if (file instanceof HadoopOutputFile) {
+             ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (file instanceof HadoopOutputFile hadoopOutputFile) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/ExpressionToSearchArgument.java:142: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (type.typeId()) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'return switch (type.typeId()) {' or 'switch (type.typeId()) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/ExpressionToSearchArgument.java:297: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (icebergType.typeId()) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'return switch (icebergType.typeId()) {' or 'switch (icebergType.typeId()) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/ExpressionToSearchArgument.java:323: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (icebergType.typeId()) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'return switch (icebergType.typeId()) {' or 'switch (icebergType.typeId()) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcFileAppender.java:84: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    if (file instanceof HadoopOutputFile) {
+             ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (file instanceof HadoopOutputFile hadoopOutputFile) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/EstimateOrcAvgWidthVisitor.java:55: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (primitive.getCategory()) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'return switch (primitive.getCategory()) {' or 'switch (primitive.getCategory()) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/ORCSchemaUtil.java:140: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (type.typeId()) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (type.typeId()) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/ORCSchemaUtil.java:289: warning: [StreamFlatMapOptional] `Stream.mapMulti(Optional::ifPresent)` is more efficient than `Stream.flatMap(Optional::stream)` and similar patterns.
+            .map(Optional::get)
+                ^
+    (see https://github.com/palantir/gradle-baseline#baseline-error-prone-checks)
+  Did you mean 'OrcToIcebergVisitor.visitSchema(orcSchema, schemaConverter).stream().<Types.NestedField>mapMulti(Optional::ifPresent)'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/ORCSchemaUtil.java:329: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (type.typeId()) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (type.typeId()) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/ORCSchemaUtil.java:427: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (orcType.getCategory()) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (orcType.getCategory()) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:87: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+        (file instanceof HadoopInputFile)
+              ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '(file instanceof HadoopInputFile hadoopInputFile)'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:235: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    if (columnStats instanceof IntegerColumnStatistics) {
+                    ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (columnStats instanceof IntegerColumnStatistics integerColumnStatistics) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:240: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (columnStats instanceof DoubleColumnStatistics) {
+                           ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (columnStats instanceof DoubleColumnStatistics doubleColumnStatistics) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:257: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (columnStats instanceof StringColumnStatistics) {
+                           ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (columnStats instanceof StringColumnStatistics stringColumnStatistics) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:259: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (columnStats instanceof DecimalColumnStatistics) {
+                           ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (columnStats instanceof DecimalColumnStatistics decimalColumnStatistics) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:266: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (columnStats instanceof DateColumnStatistics) {
+                           ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (columnStats instanceof DateColumnStatistics dateColumnStatistics) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:268: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (columnStats instanceof TimestampColumnStatistics) {
+                           ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (columnStats instanceof TimestampColumnStatistics tColStats) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:273: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (columnStats instanceof BooleanColumnStatistics) {
+                           ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (columnStats instanceof BooleanColumnStatistics booleanStats) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:288: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    if (columnStats instanceof IntegerColumnStatistics) {
+                    ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (columnStats instanceof IntegerColumnStatistics integerColumnStatistics) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:293: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (columnStats instanceof DoubleColumnStatistics) {
+                           ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (columnStats instanceof DoubleColumnStatistics doubleColumnStatistics) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:310: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (columnStats instanceof StringColumnStatistics) {
+                           ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (columnStats instanceof StringColumnStatistics stringColumnStatistics) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:312: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (columnStats instanceof DecimalColumnStatistics) {
+                           ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (columnStats instanceof DecimalColumnStatistics decimalColumnStatistics) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:319: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (columnStats instanceof DateColumnStatistics) {
+                           ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (columnStats instanceof DateColumnStatistics dateColumnStatistics) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:321: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (columnStats instanceof TimestampColumnStatistics) {
+                           ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (columnStats instanceof TimestampColumnStatistics tColStats) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:326: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    } else if (columnStats instanceof BooleanColumnStatistics) {
+                           ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean '} else if (columnStats instanceof BooleanColumnStatistics booleanStats) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:352: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+    if (!(metricsMode instanceof MetricsModes.Truncate)
+                      ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (!(metricsMode instanceof MetricsModes.Truncate truncateMode)'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:362: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (bound) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'return switch (bound) {' or 'return switch (bound) {' or 'switch (bound) {' or 'switch (bound) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/orc/OrcMetrics.java:388: warning: [StreamFlatMapOptional] `Stream.mapMulti(Optional::ifPresent)` is more efficient than `Stream.flatMap(Optional::stream)` and similar patterns.
+          .map(Optional::get)
+              ^
+    (see https://github.com/palantir/gradle-baseline#baseline-error-prone-checks)
+  Did you mean '.map(ORCSchemaUtil::icebergID).<Integer>mapMulti(Optional::ifPresent)'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/data/orc/GenericOrcReader.java:112: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+      switch (primitive.getCategory()) {
+      ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (primitive.getCategory()) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/data/orc/GenericOrcWriters.java:464: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+      if (data instanceof Serialized) {
+               ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (data instanceof Serialized serialized) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/data/orc/GenericOrcWriters.java:644: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+      switch (index) {
+      ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (index) {'?
+[HOME]/iceberg-19163-spark/orc/src/main/java/org/apache/iceberg/data/orc/GenericOrcWriter.java:93: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+      switch (iPrimitive.typeId()) {
+      ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (iPrimitive.typeId()) {'?
+42 warnings
+
+> Task :iceberg-data:compileJava
+[HOME]/iceberg-19163-spark/data/src/main/java/org/apache/iceberg/data/InternalRecordWrapper.java:51: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (type.typeId()) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (type.typeId()) {'?
+[HOME]/iceberg-19163-spark/data/src/main/java/org/apache/iceberg/data/DeleteFilter.java:93: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+      switch (delete.content()) {
+      ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (delete.content()) {'?
+Note: [HOME]/iceberg-19163-spark/data/src/main/java/org/apache/iceberg/data/IcebergGenerics.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+2 warnings
+
+> Task :iceberg-data:processResources NO-SOURCE
+> Task :iceberg-data:classes
+> Task :iceberg-data:jar
+> Task :iceberg-orc:processResources NO-SOURCE
+> Task :iceberg-orc:classes
+> Task :iceberg-orc:compileTestJava
+> Task :iceberg-orc:processTestResources NO-SOURCE
+> Task :iceberg-orc:testClasses
+> Task :iceberg-orc:testJar
+> Task :iceberg-parquet:compileTestFixturesJava FROM-CACHE
+
+> Task :iceberg-data:compileTestJava
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :iceberg-data:processTestResources NO-SOURCE
+> Task :iceberg-data:testClasses
+> Task :iceberg-data:testJar
+> Task :iceberg-gcp:compileJava
+> Task :iceberg-gcp:processResources NO-SOURCE
+> Task :iceberg-gcp:classes
+> Task :iceberg-gcp:jar
+> Task :iceberg-gcp-bundle:compileJava NO-SOURCE
+> Task :iceberg-gcp-bundle:processResources NO-SOURCE
+> Task :iceberg-gcp-bundle:classes UP-TO-DATE
+> Task :iceberg-gcp-bundle:shadowJar FROM-CACHE
+> Task :iceberg-gcp-bundle:jar SKIPPED
+
+> Task :iceberg-hive-metastore:compileJava
+[HOME]/iceberg-19163-spark/hive-metastore/src/main/java/org/apache/iceberg/hive/HiveCatalog.java:433: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+      switch (contentType) {
+      ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (contentType) {'?
+[HOME]/iceberg-19163-spark/hive-metastore/src/main/java/org/apache/iceberg/hive/HiveCatalog.java:459: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (contentType) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (contentType) {'?
+[HOME]/iceberg-19163-spark/hive-metastore/src/main/java/org/apache/iceberg/hive/CachedClientPool.java:152: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+        switch (type) {
+        ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (type) {'?
+[HOME]/iceberg-19163-spark/hive-metastore/src/main/java/org/apache/iceberg/hive/CachedClientPool.java:165: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+      switch (type) {
+      ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (type) {'?
+[HOME]/iceberg-19163-spark/hive-metastore/src/main/java/org/apache/iceberg/hive/HiveSchemaUtil.java:144: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (type.typeId()) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (type.typeId()) {'?
+[HOME]/iceberg-19163-spark/hive-metastore/src/main/java/org/apache/iceberg/hive/HiveVersion.java:50: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+    switch (versions.get(0)) {
+    ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (versions.get(0)) {'?
+[HOME]/iceberg-19163-spark/hive-metastore/src/main/java/org/apache/iceberg/hive/HiveViewOperations.java:232: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+        switch (commitStatus) {
+        ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (commitStatus) {'?
+[HOME]/iceberg-19163-spark/hive-metastore/src/main/java/org/apache/iceberg/hive/HiveViewOperations.java:332: warning: [PatternMatchingInstanceof] This code can be simplified to use a pattern-matching instanceof.
+      if (representation instanceof SQLViewRepresentation) {
+                         ^
+    (see https://errorprone.info/bugpattern/PatternMatchingInstanceof)
+  Did you mean 'if (representation instanceof SQLViewRepresentation sqlViewRepresentation) {'?
+[HOME]/iceberg-19163-spark/hive-metastore/src/main/java/org/apache/iceberg/hive/HiveTableOperations.java:348: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+        switch (commitStatus) {
+        ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (commitStatus) {'?
+[HOME]/iceberg-19163-spark/hive-metastore/src/main/java/org/apache/iceberg/hive/HiveTableOperations.java:398: warning: [StatementSwitchToExpressionSwitch] This statement switch can be converted to a new-style arrow switch
+        switch (commitStatus) {
+        ^
+    (see https://errorprone.info/bugpattern/StatementSwitchToExpressionSwitch)
+  Did you mean 'switch (commitStatus) {'?
+10 warnings
+
+> Task :iceberg-hive-metastore:processResources NO-SOURCE
+> Task :iceberg-hive-metastore:classes
+> Task :iceberg-hive-metastore:jar
+
+> Task :iceberg-hive-metastore:compileTestJava
+Note: [HOME]/iceberg-19163-spark/hive-metastore/src/test/java/org/apache/iceberg/hive/TestHiveCatalog.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: [HOME]/iceberg-19163-spark/hive-metastore/src/test/java/org/apache/iceberg/hive/TestHiveCatalog.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :iceberg-hive-metastore:processTestResources
+> Task :iceberg-hive-metastore:testClasses
+> Task :iceberg-hive-metastore:testJar
+> Task :iceberg-open-api:compileTestFixturesJava
+> Task :iceberg-open-api:processTestFixturesResources
+> Task :iceberg-open-api:testFixturesClasses
+> Task :iceberg-open-api:testFixturesJar
+> Task :iceberg-orc:jar
+> Task :iceberg-parquet:processResources NO-SOURCE
+> Task :iceberg-parquet:classes UP-TO-DATE
+> Task :iceberg-parquet:jar
+> Task :iceberg-parquet:processTestFixturesResources
+> Task :iceberg-parquet:testFixturesClasses
+> Task :iceberg-parquet:testFixturesJar
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:compileJava NO-SOURCE
+
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:compileScala
+Could not determine source for class org.apache.iceberg.spark.ImmutableParquetBatchReadConf
+Could not determine source for class org.apache.iceberg.spark.ImmutableOrcBatchReadConf
+Could not determine source for class org.apache.iceberg.spark.ImmutableParquetBatchReadConf$Builder
+Could not determine source for class org.apache.iceberg.spark.ImmutableOrcBatchReadConf$Builder
+
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:processResources
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:classes
+
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:compileTestJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:compileTestScala NO-SOURCE
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:processTestResources
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:testClasses
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:test
+
+[Incubating] Problems report is available at: file://[HOME]/iceberg-19163-spark/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.7/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 3s
+53 actionable tasks: 42 executed, 11 from cache

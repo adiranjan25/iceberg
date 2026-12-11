@@ -1,0 +1,118 @@
+Configuration on demand is an incubating feature.
+> Task :generateGitProperties
+> Task :buildInfo
+> Task :iceberg-bundled-guava:compileJava UP-TO-DATE
+> Task :iceberg-bundled-guava:processResources NO-SOURCE
+> Task :iceberg-bundled-guava:classes UP-TO-DATE
+> Task :iceberg-bundled-guava:compileTestJava NO-SOURCE
+> Task :iceberg-bundled-guava:shadowJar UP-TO-DATE
+> Task :iceberg-api:compileJava UP-TO-DATE
+> Task :iceberg-api:processResources NO-SOURCE
+> Task :iceberg-api:classes UP-TO-DATE
+> Task :iceberg-api:jar UP-TO-DATE
+> Task :iceberg-api:compileTestJava UP-TO-DATE
+> Task :iceberg-api:processTestResources
+> Task :iceberg-api:testClasses
+
+> Task :iceberg-api:testJar
+file '[HOME]/iceberg-19163-spark/build/iceberg-build.properties' will be copied to 'iceberg-build.properties', overwriting file '[HOME]/iceberg-19163-spark/api/build/resources/test/iceberg-build.properties', which has already been copied there.
+
+> Task :iceberg-common:compileJava UP-TO-DATE
+> Task :iceberg-core:compileJava FROM-CACHE
+> Task :iceberg-parquet:compileJava UP-TO-DATE
+> Task :iceberg-arrow:compileJava UP-TO-DATE
+> Task :iceberg-arrow:processResources NO-SOURCE
+> Task :iceberg-arrow:classes UP-TO-DATE
+> Task :iceberg-arrow:jar UP-TO-DATE
+> Task :iceberg-aws:compileJava UP-TO-DATE
+> Task :iceberg-aws:processResources UP-TO-DATE
+> Task :iceberg-aws:classes UP-TO-DATE
+> Task :iceberg-aws:jar UP-TO-DATE
+> Task :iceberg-aws-bundle:compileJava NO-SOURCE
+> Task :iceberg-aws-bundle:processResources NO-SOURCE
+> Task :iceberg-aws-bundle:classes UP-TO-DATE
+> Task :iceberg-aws-bundle:shadowJar UP-TO-DATE
+> Task :iceberg-aws-bundle:jar SKIPPED
+> Task :iceberg-azure:compileJava UP-TO-DATE
+> Task :iceberg-azure:processResources NO-SOURCE
+> Task :iceberg-azure:classes UP-TO-DATE
+> Task :iceberg-azure:jar UP-TO-DATE
+> Task :iceberg-azure-bundle:compileJava NO-SOURCE
+> Task :iceberg-azure-bundle:processResources NO-SOURCE
+> Task :iceberg-azure-bundle:classes UP-TO-DATE
+> Task :iceberg-azure-bundle:shadowJar UP-TO-DATE
+> Task :iceberg-azure-bundle:jar SKIPPED
+> Task :iceberg-common:processResources NO-SOURCE
+> Task :iceberg-common:classes UP-TO-DATE
+> Task :iceberg-common:jar UP-TO-DATE
+> Task :iceberg-core:processResources NO-SOURCE
+> Task :iceberg-core:classes UP-TO-DATE
+> Task :iceberg-core:jar
+> Task :iceberg-core:compileTestJava UP-TO-DATE
+> Task :iceberg-core:processTestResources UP-TO-DATE
+> Task :iceberg-core:testClasses UP-TO-DATE
+> Task :iceberg-core:testJar UP-TO-DATE
+> Task :iceberg-orc:compileJava UP-TO-DATE
+> Task :iceberg-data:compileJava UP-TO-DATE
+> Task :iceberg-data:processResources NO-SOURCE
+> Task :iceberg-data:classes UP-TO-DATE
+> Task :iceberg-data:jar UP-TO-DATE
+> Task :iceberg-orc:processResources NO-SOURCE
+> Task :iceberg-orc:classes UP-TO-DATE
+> Task :iceberg-orc:compileTestJava UP-TO-DATE
+> Task :iceberg-orc:processTestResources NO-SOURCE
+> Task :iceberg-orc:testClasses UP-TO-DATE
+> Task :iceberg-orc:testJar UP-TO-DATE
+> Task :iceberg-parquet:compileTestFixturesJava UP-TO-DATE
+> Task :iceberg-data:compileTestJava UP-TO-DATE
+> Task :iceberg-data:processTestResources NO-SOURCE
+> Task :iceberg-data:testClasses UP-TO-DATE
+> Task :iceberg-data:testJar UP-TO-DATE
+> Task :iceberg-gcp:compileJava UP-TO-DATE
+> Task :iceberg-gcp:processResources NO-SOURCE
+> Task :iceberg-gcp:classes UP-TO-DATE
+> Task :iceberg-gcp:jar UP-TO-DATE
+> Task :iceberg-gcp-bundle:compileJava NO-SOURCE
+> Task :iceberg-gcp-bundle:processResources NO-SOURCE
+> Task :iceberg-gcp-bundle:classes UP-TO-DATE
+> Task :iceberg-gcp-bundle:shadowJar UP-TO-DATE
+> Task :iceberg-gcp-bundle:jar SKIPPED
+> Task :iceberg-hive-metastore:compileJava UP-TO-DATE
+> Task :iceberg-hive-metastore:processResources NO-SOURCE
+> Task :iceberg-hive-metastore:classes UP-TO-DATE
+> Task :iceberg-hive-metastore:jar UP-TO-DATE
+> Task :iceberg-hive-metastore:compileTestJava UP-TO-DATE
+> Task :iceberg-hive-metastore:processTestResources UP-TO-DATE
+> Task :iceberg-hive-metastore:testClasses UP-TO-DATE
+> Task :iceberg-hive-metastore:testJar UP-TO-DATE
+> Task :iceberg-open-api:compileTestFixturesJava UP-TO-DATE
+> Task :iceberg-open-api:processTestFixturesResources UP-TO-DATE
+> Task :iceberg-open-api:testFixturesClasses UP-TO-DATE
+> Task :iceberg-open-api:testFixturesJar UP-TO-DATE
+> Task :iceberg-orc:jar UP-TO-DATE
+> Task :iceberg-parquet:processResources NO-SOURCE
+> Task :iceberg-parquet:classes UP-TO-DATE
+> Task :iceberg-parquet:jar UP-TO-DATE
+> Task :iceberg-parquet:processTestFixturesResources UP-TO-DATE
+> Task :iceberg-parquet:testFixturesClasses UP-TO-DATE
+> Task :iceberg-parquet:testFixturesJar UP-TO-DATE
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:compileJava NO-SOURCE
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:compileScala
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:processResources UP-TO-DATE
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:classes
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:compileTestJava UP-TO-DATE
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:compileTestScala NO-SOURCE
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:processTestResources UP-TO-DATE
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:testClasses UP-TO-DATE
+> Task :iceberg-spark:iceberg-spark-4.1_2.13:test
+
+[Incubating] Problems report is available at: file://[HOME]/iceberg-19163-spark/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.7/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 15s
+53 actionable tasks: 6 executed, 1 from cache, 46 up-to-date
